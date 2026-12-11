@@ -20,8 +20,20 @@ MAX_CITIES = 100  # optionally consider using this to cap execution time
 # ---------------------------------------------------------------------------
 # Part 0: Loading and tokenizing the New York Times article
 def load_vocabulary(path=ARTICLE_PATH, max_words=MAX_WORDS):
-    """Return up to max_words unique lowercase words from the article."""
-    return
+    """Return unique lowercase words in first-appearance order.
+
+    Use max_words=None to return the full vocabulary.
+    """
+    if max_words is not None and max_words < 0:
+        raise ValueError("max_words must be nonnegative or None")
+
+    with open(path, "r", encoding="utf-8") as article:
+        # Split on whitespace so punctuation stays with each word.
+        words = article.read().lower().split()
+
+    # Keep the first occurrence of each word in its original order.
+    vocabulary = list(dict.fromkeys(words))
+    return vocabulary if max_words is None else vocabulary[:max_words]
 
 
 # ---------------------------------------------------------------------------

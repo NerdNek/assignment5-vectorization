@@ -4,11 +4,11 @@ CECS 429/529: Search Engine Technology. Group assignment, due December 11, 2026.
 
 ## Current status
 
-This first commit contains the original instructor-provided `Assignment5_Vectorization.py`, unchanged, plus the assignment PDF, article, and environment setup. All starter functions still contain their original placeholders. Running the file produces no output. Search results, timings, the write-up, and the video will be added after implementation.
+The initial commit preserves the instructor-provided starter file. Part 0 (`load_vocabulary`) is now implemented: it lowercases and splits on whitespace, keeps punctuation, and removes duplicates in first-appearance order. Use `max_words=None` for the full vocabulary or a nonnegative limit. Parts 1-3 and `main` still contain their original placeholders, so running the file produces no output yet. Search results, timings, the write-up, and the video are still pending.
 
 ## Files
 
-- `Assignment5_Vectorization.py`: original starter file to implement.
+- `Assignment5_Vectorization.py`: supplied starter file with Part 0 implemented.
 - `Assignment 5.pdf`: full assignment specification; use this for the detailed requirements.
 - `ny_article.txt`: supplied `ny_article-1.txt`, renamed to match `ARTICLE_PATH`; contents unchanged.
 - `pyproject.toml`, `uv.lock`, `.python-version`: Python and dependency setup.
