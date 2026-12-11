@@ -72,4 +72,4 @@ Complete the required default embedding, Bag of Letters, squared L2, and cosine 
 
 ## Sharing
 
-This repository starts private. To share with the professor, grant their GitHub account access through repository Settings > Collaborators, then send the repository link. A private link by itself does not grant access.
+This repository is public. Share https://github.com/NerdNek/assignment5-vectorization with the professor; no GitHub invitation is needed to view or clone it.
