@@ -1,0 +1,6 @@
+[project]
+name = "assignment5-vectorization"
+version = "0.1.0"
+description = "CECS 429/529 Assignment 5 starter: vectors and vector databases"
+requires-python = ">=3.11,<3.12"
+dependencies = ["chromadb", "numpy"]

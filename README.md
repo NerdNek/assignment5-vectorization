@@ -1,0 +1,75 @@
+# Assignment 5: Vectors and Vector Databases
+
+CECS 429/529: Search Engine Technology. Group assignment, due December 11, 2026.
+
+## Current status
+
+This first commit contains the original instructor-provided `Assignment5_Vectorization.py`, unchanged, plus the assignment PDF, article, and environment setup. All starter functions still contain their original placeholders. Running the file produces no output. Search results, timings, the write-up, and the video will be added after implementation.
+
+## Files
+
+- `Assignment5_Vectorization.py`: original starter file to implement.
+- `Assignment 5.pdf`: full assignment specification; use this for the detailed requirements.
+- `ny_article.txt`: supplied `ny_article-1.txt`, renamed to match `ARTICLE_PATH`; contents unchanged.
+- `pyproject.toml`, `uv.lock`, `.python-version`: Python and dependency setup.
+
+The lecture PDFs are reference materials and are not required to run this assignment.
+
+## Recreate the environment
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run these commands from the repository root:
+
+```sh
+uv sync --locked
+uv run --locked python -c "import chromadb, numpy; print('ChromaDB:', chromadb.__version__); print('NumPy:', numpy.__version__)"
+uv run --locked python Assignment5_Vectorization.py
+```
+
+The environment uses Python 3.11, ChromaDB 1.5.9, and NumPy 2.4.6. `uv.lock` records the resolved dependency versions. The PDF says to use the ChromaDB version listed in the skeleton, but the supplied skeleton has no version pin. These versions are the setup baseline, not a version requirement from the instructor. Confirm any separately announced course version before implementation.
+
+An internet connection is needed to install dependencies. Once the default embedding function is implemented and called, its first use also downloads a model. Time a subsequent run with `time.perf_counter()` so the model download is excluded. The assignment uses an in-memory ChromaDB client; no server or API key is required.
+
+## Required implementation
+
+### Part 0: Article vocabulary
+
+Implement `load_vocabulary(path, max_words)`. Lowercase and split on whitespace, preserve punctuation, remove duplicates while retaining first-appearance order, and optionally limit the number of unique words.
+
+### Part 1: ChromaDB default embedding
+
+Implement `get_client`, `create_collection`, `add_words`, and `chroma_search`. Use an in-memory client and a collection with ChromaDB's default embedding function. Distinguish omitting the embedding-function argument from explicitly passing `None`. Add words in batches within `client.get_max_batch_size()`, measure ingestion time, and retrieve k nearest neighbors. Choose a query and keep it consistent across comparisons.
+
+### Part 2: Bag of Letters
+
+Implement `BagOfLetters.__call__` to produce 26 letter-count dimensions (a through z) for each input string, ignoring other characters. Keep the provided `name()` method. Create a second collection with this embedder, add the same vocabulary, measure its ingestion time, and compare its search results against the default embedder. Include queries that share letters without meaning and queries that share meaning without letters.
+
+### Part 3: Exact search and distance comparison
+
+Implement `load_all_vectors` to return embeddings and corresponding documents in the same order, explicitly requesting embeddings. Implement `squared_l2_distance` and `ranked_retrieval`: embed the query with the same embedder as the stored vectors, compare against every vector, sort, and return `(index, distance)` tuples. Add the PDF-required `cosine_distance` and optional `distance_function` argument to ranked retrieval. Compare the top 10 results under squared L2 and cosine distance, then compare exact search with ChromaDB search on the Bag of Letters collection. Discuss HNSW, ties, and the cost of exhaustive search at scale.
+
+## Differences between the PDF and starter
+
+- The PDF, Part 1 step 3, says to use each word as its ID. The starter's `add_words` docstring instead says `word_0`, `word_1`, etc. Resolve this before implementation; the original starter is preserved here.
+- The PDF requires `cosine_distance` and a distance-function option for `ranked_retrieval`; the starter does not include them. They need to be added when implementing Part 3.
+- The starter includes city dataset constants, but the supplied PDF has no required city task and no city data was supplied. They remain unchanged in the starter.
+
+## Submission checklist
+
+Submit one ZIP containing the completed Python file and a PDF write-up. Upload the video with the submission or link it in the write-up.
+
+- Implement all functions required in Parts 0-3, including cosine distance.
+- Record the chosen `query_text` and ChromaDB version at the top of the write-up.
+- Answer Part 1 steps 2, 3, and 4a: default embedding behavior, ingestion timing, and nearest neighbors versus exact matches.
+- Answer Part 2 steps 1a, 1b, 2a, and 2b: N-gram interpretation, Bag of Letters limitations, timings, and embedding comparisons.
+- Answer the Part 3 reading questions: the effect of vector magnitude and why squared L2 can skip the square root.
+- Answer Part 3 steps 4a, 5, and 6: cosine versus squared L2 rankings, ChromaDB versus exact search, and scaling tradeoffs.
+- Include relevant output or screenshots and any optional experiments completed.
+- Record a 5-8 minute video showing the same query in both collections, exact search with squared L2 and cosine distance, and comparison with ChromaDB search.
+
+## Other techniques
+
+Complete the required default embedding, Bag of Letters, squared L2, and cosine comparisons first. Additional techniques can be documented as extra experiments; the supplied PDF does not authorize replacing its required methods. Confirm with the instructor if you want to substitute a different approach.
+
+## Sharing
+
+This repository starts private. To share with the professor, grant their GitHub account access through repository Settings > Collaborators, then send the repository link. A private link by itself does not grant access.
