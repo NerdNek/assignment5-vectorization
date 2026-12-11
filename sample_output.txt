@@ -1,0 +1,65 @@
+ChromaDB version: 1.5.9
+Vocabulary size: 2000
+Chosen query: financial
+Default embedding and insertion: 17.595 seconds
+Bag of Letters embedding and insertion: 0.131 seconds
+
+Part 2: ChromaDB search with both embedding functions
+
+Query: financial
+Rank  Default                     Bag of Letters
+1     financial                   financial
+2     funds                       california
+3     banking                     final
+4     cash                        manila
+5     fund                        inhalation,
+6     fund,                       facing
+7     investments                 significant
+8     wealth                      significantly
+9     investor                    calif.,
+10    investor,                   again
+
+Query: bank
+Rank  Default                     Bag of Letters
+1     banking                     ban
+2     financial                   back
+3     cash                        an
+4     deposit                     back,
+5     creditors                   and
+6     payments                    can
+7     funds                       (and
+8     account                     began
+9     accounts                    abu
+10    fund,                       man.
+
+Query: silent
+Rank  Default                     Bag of Letters
+1     shy                         listen,
+2     hesitation                  clients.
+3     talk                        clients
+4     speak                       "single
+5     voices                      list
+6     delay                       outlines
+7     clear                       site
+8     lameness,                   site.
+9     subtle                      site,
+10    discreetly                  itself.
+
+Bag of Letters gives 'listen' and 'silent' the same vector: True
+
+Part 3: search comparison for 'financial'
+Rank  Exact squared L2                Exact cosine                    ChromaDB L2
+1     financial (0.000)               financial (0.000)               financial
+2     california (3.000)              final (0.076)                   california
+3     final (4.000)                   california (0.103)              final
+4     manila (5.000)                  significantly (0.155)           manila
+5     inhalation, (5.000)             facing (0.157)                  inhalation,
+6     facing (5.000)                  inhalation, (0.161)             facing
+7     significant (6.000)             significant (0.171)             significant
+8     significantly (6.000)           manila (0.178)                  significantly
+9     calif., (6.000)                 calif., (0.192)                 calif.,
+10    linda (6.000)                   linda (0.192)                   again
+
+Exact L2 / ChromaDB top-10 overlap: 9/10
+Exact search checks every vector; ChromaDB uses an approximate index.
+Equal distances can also produce different ordering at the cutoff.

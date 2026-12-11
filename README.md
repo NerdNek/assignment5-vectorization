@@ -4,14 +4,15 @@ CECS 429/529: Search Engine Technology. Group assignment, due December 11, 2026.
 
 ## Current status
 
-The initial commit preserves the instructor-provided starter file. Part 0 (`load_vocabulary`) is now implemented: it lowercases and splits on whitespace, keeps punctuation, and removes duplicates in first-appearance order. Use `max_words=None` for the full vocabulary or a nonnegative limit. Part 1 is also implemented: the in-memory client, collection creation, batched word insertion, and nearest-neighbor search. Running the file demonstrates the default embedder with `financial` as the query and prints ingestion time after model warm-up. Parts 2-3, the write-up, and the video are still pending.
+Parts 0-3 are implemented in the supplied starter file. The demo compares ChromaDB's default embedding with Bag of Letters, then compares exact squared L2, exact cosine distance, and ChromaDB search for `financial`. It also searches `bank` and `silent` and shows the anagram limitation using `listen` and `silent`. The PDF write-up and video are still pending.
 
 ## Files
 
-- `Assignment5_Vectorization.py`: supplied starter file with Parts 0-1 implemented.
+- `Assignment5_Vectorization.py`: supplied starter file with Parts 0-3 and the demo implemented.
 - `Assignment 5.pdf`: full assignment specification; use this for the detailed requirements.
 - `ny_article.txt`: supplied `ny_article-1.txt`, renamed to match `ARTICLE_PATH`; contents unchanged.
 - `pyproject.toml`, `uv.lock`, `.python-version`: Python and dependency setup.
+- `sample_output.txt`: captured output from the completed demo on 2,000 article words.
 
 The lecture PDFs are reference materials and are not required to run this assignment.
 
@@ -29,7 +30,11 @@ The environment uses Python 3.11, ChromaDB 1.5.9, and NumPy 2.4.6. `uv.lock` rec
 
 An internet connection is needed to install dependencies. Once the default embedding function is implemented and called, its first use also downloads a model. Time a subsequent run with `time.perf_counter()` so the model download is excluded. The assignment uses an in-memory ChromaDB client; no server or API key is required.
 
-## Part 1 sample run
+## Completed demo sample
+
+See [sample_output.txt](sample_output.txt) for the full comparison. The completed run measured 17.595 seconds for default embedding and insertion and 0.131 seconds for Bag of Letters. Exact L2 and ChromaDB shared 9 of the top 10 words; the differing words had tied L2 distances. Timings and tie ordering may vary between runs.
+
+## Earlier Part 1 sample run
 
 Verified locally with ChromaDB 1.5.9 and the first 2,000 unique words. After a separate model warm-up, embedding and insertion took 18.230 seconds. Timing depends on the machine; the demo measures it again each run.
 
@@ -56,8 +61,16 @@ Implement `load_all_vectors` to return embeddings and corresponding documents in
 ## Differences between the PDF and starter
 
 - The PDF, Part 1 step 3, says to use each word as its ID. The original starter docstring instead said `word_0`, `word_1`, etc. The implementation follows the PDF and uses words as IDs; the original starter remains available in the initial commit.
-- The PDF requires `cosine_distance` and a distance-function option for `ranked_retrieval`; the starter does not include them. They need to be added when implementing Part 3.
+- The PDF requires `cosine_distance` and a distance-function option for `ranked_retrieval`; both have been added to the supplied starter.
 - The starter includes city dataset constants, but the supplied PDF has no required city task and no city data was supplied. They remain unchanged in the starter.
+
+## Search behavior
+
+`load_all_vectors` returns `(vectors, documents)` in matching order. `ranked_retrieval` returns `(index, distance)` pairs and breaks equal-distance ties by row index. ChromaDB can return a different order for ties. The exact search accepts an optional `distance_function`, defaulting to squared L2.
+
+Bag of Letters counts lowercase a-z and ignores all other characters. For cosine distance, two zero vectors have distance 0 and a zero vector paired with a nonzero vector has distance 1. This is an explicit convention because cosine is undefined for zero vectors. Both distance functions reject vectors of different lengths.
+
+The demo removes its two in-memory collections after running. Timing includes embedding and insertion, after warming up the default model. The default 2,000-word limit keeps execution manageable.
 
 ## Submission checklist
 
