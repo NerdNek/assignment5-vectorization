@@ -4,11 +4,11 @@ CECS 429/529: Search Engine Technology. Group assignment, due December 11, 2026.
 
 ## Current status
 
-The initial commit preserves the instructor-provided starter file. Part 0 (`load_vocabulary`) is now implemented: it lowercases and splits on whitespace, keeps punctuation, and removes duplicates in first-appearance order. Use `max_words=None` for the full vocabulary or a nonnegative limit. Parts 1-3 and `main` still contain their original placeholders, so running the file produces no output yet. Search results, timings, the write-up, and the video are still pending.
+The initial commit preserves the instructor-provided starter file. Part 0 (`load_vocabulary`) is now implemented: it lowercases and splits on whitespace, keeps punctuation, and removes duplicates in first-appearance order. Use `max_words=None` for the full vocabulary or a nonnegative limit. Part 1 is also implemented: the in-memory client, collection creation, batched word insertion, and nearest-neighbor search. Running the file demonstrates the default embedder with `financial` as the query and prints ingestion time after model warm-up. Parts 2-3, the write-up, and the video are still pending.
 
 ## Files
 
-- `Assignment5_Vectorization.py`: supplied starter file with Part 0 implemented.
+- `Assignment5_Vectorization.py`: supplied starter file with Parts 0-1 implemented.
 - `Assignment 5.pdf`: full assignment specification; use this for the detailed requirements.
 - `ny_article.txt`: supplied `ny_article-1.txt`, renamed to match `ARTICLE_PATH`; contents unchanged.
 - `pyproject.toml`, `uv.lock`, `.python-version`: Python and dependency setup.
@@ -28,6 +28,12 @@ uv run --locked python Assignment5_Vectorization.py
 The environment uses Python 3.11, ChromaDB 1.5.9, and NumPy 2.4.6. `uv.lock` records the resolved dependency versions. The PDF says to use the ChromaDB version listed in the skeleton, but the supplied skeleton has no version pin. These versions are the setup baseline, not a version requirement from the instructor. Confirm any separately announced course version before implementation.
 
 An internet connection is needed to install dependencies. Once the default embedding function is implemented and called, its first use also downloads a model. Time a subsequent run with `time.perf_counter()` so the model download is excluded. The assignment uses an in-memory ChromaDB client; no server or API key is required.
+
+## Part 1 sample run
+
+Verified locally with ChromaDB 1.5.9 and the first 2,000 unique words. After a separate model warm-up, embedding and insertion took 18.230 seconds. Timing depends on the machine; the demo measures it again each run.
+
+For `financial`, the top 10 results were: `financial`, `funds`, `banking`, `cash`, `fund`, `fund,`, `investments`, `wealth`, `investor`, and `investor,`.
 
 ## Required implementation
 
@@ -49,7 +55,7 @@ Implement `load_all_vectors` to return embeddings and corresponding documents in
 
 ## Differences between the PDF and starter
 
-- The PDF, Part 1 step 3, says to use each word as its ID. The starter's `add_words` docstring instead says `word_0`, `word_1`, etc. Resolve this before implementation; the original starter is preserved here.
+- The PDF, Part 1 step 3, says to use each word as its ID. The original starter docstring instead said `word_0`, `word_1`, etc. The implementation follows the PDF and uses words as IDs; the original starter remains available in the initial commit.
 - The PDF requires `cosine_distance` and a distance-function option for `ranked_retrieval`; the starter does not include them. They need to be added when implementing Part 3.
 - The starter includes city dataset constants, but the supplied PDF has no required city task and no city data was supplied. They remain unchanged in the starter.
 

@@ -1,5 +1,6 @@
 import math
 import re
+import time
 
 import chromadb
 import numpy as np
@@ -40,22 +41,37 @@ def load_vocabulary(path=ARTICLE_PATH, max_words=MAX_WORDS):
 # Part 1: ChromaDB (default embedder)
 def get_client():
     """Return an in-memory ChromaDB client (chromadb.EphemeralClient)."""
-    return
+    return chromadb.EphemeralClient()
 
 
 def create_collection(client, name, embedding_function=None):
-    """Create and return a collection called name."""
-    return
+    """Create a collection, using the default embedder when none is supplied."""
+    if embedding_function is None:
+        # Leave this argument out so Chroma uses its default embedder.
+        return client.create_collection(name=name)
+    return client.create_collection(name=name, embedding_function=embedding_function)
 
 
 def add_words(collection, words):
-    """Add each word to the collection with ids "word_0", "word_1", etc."""
-    return
+    """Add each word as both its ID and document, as required by the PDF."""
+    batch_size = get_client().get_max_batch_size()
+    for start in range(0, len(words), batch_size):
+        batch = words[start:start + batch_size]
+        collection.add(ids=batch, documents=batch)
 
 
 def chroma_search(collection, query_text, k):
     """Return the k nearest words to query_text using Chroma's own search."""
-    return
+    count = collection.count()
+    if k <= 0 or count == 0:
+        return []
+
+    results = collection.query(
+        query_texts=[query_text],
+        n_results=min(k, count),
+        include=["documents"],
+    )
+    return results["documents"][0]
 
 
 # ---------------------------------------------------------------------------
@@ -99,8 +115,28 @@ def ranked_retrieval(query_text, data_vectors, embedding_function, k):
 # ---------------------------------------------------------------------------
 # Main for demo prints here
 def main():
-    """Summary of the different parts, print each step to show output in your video"""
-    return
+    """Show the vocabulary and default ChromaDB search for Part 1."""
+    words = load_vocabulary()
+    query_text = "financial"
+    client = get_client()
+    collection = create_collection(client, DEFAULT_COLLECTION)
+
+    # Warm up the model before timing, since the first use may download it.
+    add_words(collection, ["warmup"])
+    client.delete_collection(DEFAULT_COLLECTION)
+    collection = create_collection(client, DEFAULT_COLLECTION)
+
+    start = time.perf_counter()
+    add_words(collection, words)
+    elapsed = time.perf_counter() - start
+
+    print(f"ChromaDB version: {chromadb.__version__}")
+    print(f"Vocabulary size: {len(words)}")
+    print(f"Query: {query_text}")
+    print(f"Default embedding and insertion: {elapsed:.3f} seconds")
+    print("Top 10 nearest words:")
+    for rank, word in enumerate(chroma_search(collection, query_text, 10), start=1):
+        print(f"{rank}. {word}")
 
 
 if __name__ == "__main__":
