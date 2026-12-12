@@ -109,7 +109,7 @@ The Part 1 step 2 check records version-specific behavior: in ChromaDB 1.5.9, ex
 
 ## Contextual word comparison (experiment)
 
-The optional work is also on the [experiment branch](https://github.com/NerdNek/assignment5-vectorization/tree/experiment). The combined notebook and its helper are included on `main` so the full report can be reproduced from one checkout. The baseline Python file remains unchanged.
+The optional work is also on the [experiment branch](https://github.com/NerdNek/assignment5-vectorization/tree/experiment). Only the notebook is included on `main`, where its extra section displays saved results. The helper and experiment dependencies stay on `experiment`. The baseline Python file remains unchanged.
 
 `Assignment5_Demo_Report.ipynb` includes a short extra section comparing Bag of Letters, the assignment default embedder, BERT on a word alone, and BERT on the same word in its sentence. It imports `contextual_embeddings.py`; the required assignment file is unchanged.
 
