@@ -4,7 +4,7 @@ CECS 429/529: Search Engine Technology. Group assignment, due December 11, 2026.
 
 ## Current status
 
-Parts 0-3 are implemented in the supplied starter file. The demo compares ChromaDB's default embedding with Bag of Letters, then compares exact squared L2, exact cosine distance, and ChromaDB search for `financial`. It also searches `bank` and `silent` and shows the anagram limitation using `listen` and `silent`. The PDF write-up and video are still pending.
+Parts 0-3 are implemented in the supplied starter file. The demo compares ChromaDB's default embedding with Bag of Letters, then compares exact squared L2, exact cosine distance, and ChromaDB search for `financial`. It also searches `bank` and `silent` and shows the anagram limitation using `listen` and `silent`. An executed demo/report notebook and PDF write-up are available locally, including a short optional contextual comparison. The video still needs to be recorded and uploaded or linked.
 
 ## Files
 
@@ -92,3 +92,34 @@ Complete the required default embedding, Bag of Letters, squared L2, and cosine 
 ## Sharing
 
 This repository is public. Share https://github.com/NerdNek/assignment5-vectorization with the professor; no GitHub invitation is needed to view or clone it.
+
+## Notebook demo and report
+
+Open `Assignment5_Demo_Report.ipynb` in VS Code, select the project's `.venv` kernel, and run all cells. It imports the assignment Python file and includes the numbered answers and measured output. A short contextual word comparison follows Part 3.
+
+```sh
+uv sync --locked --group experiment
+uv run --group experiment jupyter nbconvert --to notebook --execute --inplace Assignment5_Demo_Report.ipynb
+uv run python export_report.py
+```
+
+The PDF is written to `output/pdf/Assignment5_Report.pdf`. The export includes answers and output; use the notebook to show the code during the demo. Add your video link in the first Markdown cell before the final export, or upload the video separately. Submit the required Python file and PDF in a ZIP.
+
+The Part 1 step 2 check records version-specific behavior: in ChromaDB 1.5.9, explicitly passing `embedding_function=None` still permits text insertion through a configuration/schema embedding fallback. The assignment wrapper omits the argument when using the default.
+
+## Contextual word comparison (experiment)
+
+The optional work is also on the [experiment branch](https://github.com/NerdNek/assignment5-vectorization/tree/experiment). The combined notebook and its helper are included on `main` so the full report can be reproduced from one checkout. The baseline Python file remains unchanged.
+
+`Assignment5_Demo_Report.ipynb` includes a short extra section comparing Bag of Letters, the assignment default embedder, BERT on a word alone, and BERT on the same word in its sentence. It imports `contextual_embeddings.py`; the required assignment file is unchanged.
+
+```sh
+uv sync --locked --group experiment
+uv run --group experiment jupyter nbconvert --to notebook --execute --inplace Assignment5_Demo_Report.ipynb
+```
+
+Select `.venv` as the notebook kernel in VS Code. The first run downloads the pinned `google-bert/bert-base-uncased` model. Inference uses CPU and evaluation mode. The target vector is the average of its final-layer subword vectors, located using tokenizer character offsets.
+
+The test has 24 hand-written candidate sentences and 8 separate queries covering two meanings each of `bank`, `charge`, `interest`, and `light`. All methods use exact cosine search from the assignment. The score is precision at 3 for the labeled meaning; the labels are not model inputs. Outputs are saved to `experiment_output/contextual_comparison.json`.
+
+This is a small meaning test, not a benchmark on the NYT article. The word-only methods cannot distinguish meanings of the same word; row-order tie handling affects their scores. The main controlled comparison is BERT alone versus BERT in context.

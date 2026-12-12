@@ -1,0 +1,1250 @@
+{
+  "model": "google-bert/bert-base-uncased",
+  "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "torch_version": "2.15.0",
+  "device": "cpu",
+  "threads": 4,
+  "k": 3,
+  "bert_load_seconds": 0.6928975420014467,
+  "dataset": "Hand-written meaning test: 24 candidates, 8 separate queries",
+  "candidates": [
+    {
+      "id": "example_0",
+      "word": "bank",
+      "sense": "bank:finance",
+      "sentence": "She deposited her paycheck at the bank."
+    },
+    {
+      "id": "example_1",
+      "word": "bank",
+      "sense": "bank:finance",
+      "sentence": "The bank approved his mortgage application."
+    },
+    {
+      "id": "example_2",
+      "word": "bank",
+      "sense": "bank:finance",
+      "sentence": "He opened a savings account at the bank."
+    },
+    {
+      "id": "example_3",
+      "word": "bank",
+      "sense": "bank:river",
+      "sentence": "They sat on the bank beside the flowing river."
+    },
+    {
+      "id": "example_4",
+      "word": "bank",
+      "sense": "bank:river",
+      "sentence": "The fisherman stood on the muddy bank of the stream."
+    },
+    {
+      "id": "example_5",
+      "word": "bank",
+      "sense": "bank:river",
+      "sentence": "Floodwater washed away the grassy bank."
+    },
+    {
+      "id": "example_6",
+      "word": "charge",
+      "sense": "charge:payment",
+      "sentence": "There is an extra charge for delivery."
+    },
+    {
+      "id": "example_7",
+      "word": "charge",
+      "sense": "charge:payment",
+      "sentence": "The hotel added a charge to the bill."
+    },
+    {
+      "id": "example_8",
+      "word": "charge",
+      "sense": "charge:payment",
+      "sentence": "The service charge costs ten dollars."
+    },
+    {
+      "id": "example_9",
+      "word": "charge",
+      "sense": "charge:electricity",
+      "sentence": "The battery lost its electric charge overnight."
+    },
+    {
+      "id": "example_10",
+      "word": "charge",
+      "sense": "charge:electricity",
+      "sentence": "The capacitor stores an electrical charge."
+    },
+    {
+      "id": "example_11",
+      "word": "charge",
+      "sense": "charge:electricity",
+      "sentence": "A static charge built up on the balloon."
+    },
+    {
+      "id": "example_12",
+      "word": "interest",
+      "sense": "interest:finance",
+      "sentence": "The loan has a high rate of interest."
+    },
+    {
+      "id": "example_13",
+      "word": "interest",
+      "sense": "interest:finance",
+      "sentence": "She earns interest on her savings account."
+    },
+    {
+      "id": "example_14",
+      "word": "interest",
+      "sense": "interest:finance",
+      "sentence": "The lender collects interest on borrowed money."
+    },
+    {
+      "id": "example_15",
+      "word": "interest",
+      "sense": "interest:curiosity",
+      "sentence": "The child showed interest in learning astronomy."
+    },
+    {
+      "id": "example_16",
+      "word": "interest",
+      "sense": "interest:curiosity",
+      "sentence": "His interest in painting began during school."
+    },
+    {
+      "id": "example_17",
+      "word": "interest",
+      "sense": "interest:curiosity",
+      "sentence": "The museum sparked her interest in ancient history."
+    },
+    {
+      "id": "example_18",
+      "word": "light",
+      "sense": "light:illumination",
+      "sentence": "The lamp filled the room with light."
+    },
+    {
+      "id": "example_19",
+      "word": "light",
+      "sense": "light:illumination",
+      "sentence": "Sunlight sent a beam of light through the window."
+    },
+    {
+      "id": "example_20",
+      "word": "light",
+      "sense": "light:illumination",
+      "sentence": "We could see a bright light in the dark hallway."
+    },
+    {
+      "id": "example_21",
+      "word": "light",
+      "sense": "light:weight",
+      "sentence": "The empty suitcase was light enough to carry easily."
+    },
+    {
+      "id": "example_22",
+      "word": "light",
+      "sense": "light:weight",
+      "sentence": "This light jacket weighs very little."
+    },
+    {
+      "id": "example_23",
+      "word": "light",
+      "sense": "light:weight",
+      "sentence": "The package is surprisingly light for its size."
+    }
+  ],
+  "methods": {
+    "Bag of Letters": {
+      "mean_precision_at_3": 0.5,
+      "queries": [
+        {
+          "word": "bank",
+          "sense": "bank:finance",
+          "sentence": "The bank offered me a loan for a new house.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_0",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "She deposited her paycheck at the bank.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_1",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "The bank approved his mortgage application.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_2",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "He opened a savings account at the bank.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "bank",
+          "sense": "bank:river",
+          "sentence": "We rested on the bank and watched the river flow.",
+          "correct_at_3": 0,
+          "precision_at_3": 0.0,
+          "hits": [
+            {
+              "id": "example_0",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "She deposited her paycheck at the bank.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_1",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "The bank approved his mortgage application.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_2",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "He opened a savings account at the bank.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "word": "charge",
+          "sense": "charge:payment",
+          "sentence": "The restaurant included a charge for serving our meal.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_6",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "There is an extra charge for delivery.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_7",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The hotel added a charge to the bill.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_8",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The service charge costs ten dollars.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "charge",
+          "sense": "charge:electricity",
+          "sentence": "The device measures the electric charge stored in a battery.",
+          "correct_at_3": 0,
+          "precision_at_3": 0.0,
+          "hits": [
+            {
+              "id": "example_6",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "There is an extra charge for delivery.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_7",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The hotel added a charge to the bill.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_8",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The service charge costs ten dollars.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "word": "interest",
+          "sense": "interest:finance",
+          "sentence": "I paid interest on the money I borrowed from the lender.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_12",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The loan has a high rate of interest.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_13",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "She earns interest on her savings account.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_14",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The lender collects interest on borrowed money.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "interest",
+          "sense": "interest:curiosity",
+          "sentence": "My interest in science makes me want to learn more.",
+          "correct_at_3": 0,
+          "precision_at_3": 0.0,
+          "hits": [
+            {
+              "id": "example_12",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The loan has a high rate of interest.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_13",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "She earns interest on her savings account.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_14",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The lender collects interest on borrowed money.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "word": "light",
+          "sense": "light:illumination",
+          "sentence": "The candle gave off enough light to see in the dark.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_18",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "The lamp filled the room with light.",
+              "cosine_similarity": 0.9999999999999998,
+              "relevant": true
+            },
+            {
+              "id": "example_19",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "Sunlight sent a beam of light through the window.",
+              "cosine_similarity": 0.9999999999999998,
+              "relevant": true
+            },
+            {
+              "id": "example_20",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "We could see a bright light in the dark hallway.",
+              "cosine_similarity": 0.9999999999999998,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "light",
+          "sense": "light:weight",
+          "sentence": "The bag feels light because it weighs only a few ounces.",
+          "correct_at_3": 0,
+          "precision_at_3": 0.0,
+          "hits": [
+            {
+              "id": "example_18",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "The lamp filled the room with light.",
+              "cosine_similarity": 0.9999999999999998,
+              "relevant": false
+            },
+            {
+              "id": "example_19",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "Sunlight sent a beam of light through the window.",
+              "cosine_similarity": 0.9999999999999998,
+              "relevant": false
+            },
+            {
+              "id": "example_20",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "We could see a bright light in the dark hallway.",
+              "cosine_similarity": 0.9999999999999998,
+              "relevant": false
+            }
+          ]
+        }
+      ],
+      "dimensions": 26,
+      "embedding_seconds": 7.212499622255564e-05,
+      "candidate_count": 24,
+      "query_count": 8
+    },
+    "Assignment default (word alone)": {
+      "mean_precision_at_3": 0.5,
+      "queries": [
+        {
+          "word": "bank",
+          "sense": "bank:finance",
+          "sentence": "The bank offered me a loan for a new house.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_0",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "She deposited her paycheck at the bank.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_1",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "The bank approved his mortgage application.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_2",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "He opened a savings account at the bank.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "bank",
+          "sense": "bank:river",
+          "sentence": "We rested on the bank and watched the river flow.",
+          "correct_at_3": 0,
+          "precision_at_3": 0.0,
+          "hits": [
+            {
+              "id": "example_0",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "She deposited her paycheck at the bank.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_1",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "The bank approved his mortgage application.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_2",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "He opened a savings account at the bank.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "word": "charge",
+          "sense": "charge:payment",
+          "sentence": "The restaurant included a charge for serving our meal.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_6",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "There is an extra charge for delivery.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_7",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The hotel added a charge to the bill.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_8",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The service charge costs ten dollars.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "charge",
+          "sense": "charge:electricity",
+          "sentence": "The device measures the electric charge stored in a battery.",
+          "correct_at_3": 0,
+          "precision_at_3": 0.0,
+          "hits": [
+            {
+              "id": "example_6",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "There is an extra charge for delivery.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_7",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The hotel added a charge to the bill.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_8",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The service charge costs ten dollars.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "word": "interest",
+          "sense": "interest:finance",
+          "sentence": "I paid interest on the money I borrowed from the lender.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_12",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The loan has a high rate of interest.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_13",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "She earns interest on her savings account.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_14",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The lender collects interest on borrowed money.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "interest",
+          "sense": "interest:curiosity",
+          "sentence": "My interest in science makes me want to learn more.",
+          "correct_at_3": 0,
+          "precision_at_3": 0.0,
+          "hits": [
+            {
+              "id": "example_12",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The loan has a high rate of interest.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_13",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "She earns interest on her savings account.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_14",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The lender collects interest on borrowed money.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "word": "light",
+          "sense": "light:illumination",
+          "sentence": "The candle gave off enough light to see in the dark.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_18",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "The lamp filled the room with light.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_19",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "Sunlight sent a beam of light through the window.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_20",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "We could see a bright light in the dark hallway.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "light",
+          "sense": "light:weight",
+          "sentence": "The bag feels light because it weighs only a few ounces.",
+          "correct_at_3": 0,
+          "precision_at_3": 0.0,
+          "hits": [
+            {
+              "id": "example_18",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "The lamp filled the room with light.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_19",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "Sunlight sent a beam of light through the window.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_20",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "We could see a bright light in the dark hallway.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            }
+          ]
+        }
+      ],
+      "dimensions": 384,
+      "embedding_seconds": 0.37555445899488404,
+      "candidate_count": 24,
+      "query_count": 8
+    },
+    "BERT word alone": {
+      "mean_precision_at_3": 0.5,
+      "queries": [
+        {
+          "word": "bank",
+          "sense": "bank:finance",
+          "sentence": "The bank offered me a loan for a new house.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_0",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "She deposited her paycheck at the bank.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_1",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "The bank approved his mortgage application.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_2",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "He opened a savings account at the bank.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "bank",
+          "sense": "bank:river",
+          "sentence": "We rested on the bank and watched the river flow.",
+          "correct_at_3": 0,
+          "precision_at_3": 0.0,
+          "hits": [
+            {
+              "id": "example_0",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "She deposited her paycheck at the bank.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_1",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "The bank approved his mortgage application.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_2",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "He opened a savings account at the bank.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "word": "charge",
+          "sense": "charge:payment",
+          "sentence": "The restaurant included a charge for serving our meal.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_6",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "There is an extra charge for delivery.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_7",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The hotel added a charge to the bill.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_8",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The service charge costs ten dollars.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "charge",
+          "sense": "charge:electricity",
+          "sentence": "The device measures the electric charge stored in a battery.",
+          "correct_at_3": 0,
+          "precision_at_3": 0.0,
+          "hits": [
+            {
+              "id": "example_6",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "There is an extra charge for delivery.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_7",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The hotel added a charge to the bill.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_8",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The service charge costs ten dollars.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "word": "interest",
+          "sense": "interest:finance",
+          "sentence": "I paid interest on the money I borrowed from the lender.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_12",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The loan has a high rate of interest.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_13",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "She earns interest on her savings account.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            },
+            {
+              "id": "example_14",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The lender collects interest on borrowed money.",
+              "cosine_similarity": 1.0,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "interest",
+          "sense": "interest:curiosity",
+          "sentence": "My interest in science makes me want to learn more.",
+          "correct_at_3": 0,
+          "precision_at_3": 0.0,
+          "hits": [
+            {
+              "id": "example_12",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The loan has a high rate of interest.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_13",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "She earns interest on her savings account.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            },
+            {
+              "id": "example_14",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The lender collects interest on borrowed money.",
+              "cosine_similarity": 1.0,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "word": "light",
+          "sense": "light:illumination",
+          "sentence": "The candle gave off enough light to see in the dark.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_18",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "The lamp filled the room with light.",
+              "cosine_similarity": 0.9999999999999999,
+              "relevant": true
+            },
+            {
+              "id": "example_19",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "Sunlight sent a beam of light through the window.",
+              "cosine_similarity": 0.9999999999999999,
+              "relevant": true
+            },
+            {
+              "id": "example_20",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "We could see a bright light in the dark hallway.",
+              "cosine_similarity": 0.9999999999999999,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "light",
+          "sense": "light:weight",
+          "sentence": "The bag feels light because it weighs only a few ounces.",
+          "correct_at_3": 0,
+          "precision_at_3": 0.0,
+          "hits": [
+            {
+              "id": "example_18",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "The lamp filled the room with light.",
+              "cosine_similarity": 0.9999999999999999,
+              "relevant": false
+            },
+            {
+              "id": "example_19",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "Sunlight sent a beam of light through the window.",
+              "cosine_similarity": 0.9999999999999999,
+              "relevant": false
+            },
+            {
+              "id": "example_20",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "We could see a bright light in the dark hallway.",
+              "cosine_similarity": 0.9999999999999999,
+              "relevant": false
+            }
+          ]
+        }
+      ],
+      "dimensions": 768,
+      "embedding_seconds": 0.05529720798949711,
+      "candidate_count": 24,
+      "query_count": 8
+    },
+    "BERT in sentence": {
+      "mean_precision_at_3": 1.0,
+      "queries": [
+        {
+          "word": "bank",
+          "sense": "bank:finance",
+          "sentence": "The bank offered me a loan for a new house.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_1",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "The bank approved his mortgage application.",
+              "cosine_similarity": 0.8996942136148426,
+              "relevant": true
+            },
+            {
+              "id": "example_2",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "He opened a savings account at the bank.",
+              "cosine_similarity": 0.8356271163482518,
+              "relevant": true
+            },
+            {
+              "id": "example_0",
+              "word": "bank",
+              "sense": "bank:finance",
+              "sentence": "She deposited her paycheck at the bank.",
+              "cosine_similarity": 0.7715348914345092,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "bank",
+          "sense": "bank:river",
+          "sentence": "We rested on the bank and watched the river flow.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_3",
+              "word": "bank",
+              "sense": "bank:river",
+              "sentence": "They sat on the bank beside the flowing river.",
+              "cosine_similarity": 0.9323682406550243,
+              "relevant": true
+            },
+            {
+              "id": "example_4",
+              "word": "bank",
+              "sense": "bank:river",
+              "sentence": "The fisherman stood on the muddy bank of the stream.",
+              "cosine_similarity": 0.8213657881096021,
+              "relevant": true
+            },
+            {
+              "id": "example_5",
+              "word": "bank",
+              "sense": "bank:river",
+              "sentence": "Floodwater washed away the grassy bank.",
+              "cosine_similarity": 0.7662510318381283,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "charge",
+          "sense": "charge:payment",
+          "sentence": "The restaurant included a charge for serving our meal.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_7",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The hotel added a charge to the bill.",
+              "cosine_similarity": 0.8595509976867084,
+              "relevant": true
+            },
+            {
+              "id": "example_6",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "There is an extra charge for delivery.",
+              "cosine_similarity": 0.7681264766357853,
+              "relevant": true
+            },
+            {
+              "id": "example_8",
+              "word": "charge",
+              "sense": "charge:payment",
+              "sentence": "The service charge costs ten dollars.",
+              "cosine_similarity": 0.7321776678012938,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "charge",
+          "sense": "charge:electricity",
+          "sentence": "The device measures the electric charge stored in a battery.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_10",
+              "word": "charge",
+              "sense": "charge:electricity",
+              "sentence": "The capacitor stores an electrical charge.",
+              "cosine_similarity": 0.8583213204043446,
+              "relevant": true
+            },
+            {
+              "id": "example_9",
+              "word": "charge",
+              "sense": "charge:electricity",
+              "sentence": "The battery lost its electric charge overnight.",
+              "cosine_similarity": 0.7669515827459525,
+              "relevant": true
+            },
+            {
+              "id": "example_11",
+              "word": "charge",
+              "sense": "charge:electricity",
+              "sentence": "A static charge built up on the balloon.",
+              "cosine_similarity": 0.6690003261211279,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "interest",
+          "sense": "interest:finance",
+          "sentence": "I paid interest on the money I borrowed from the lender.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_14",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The lender collects interest on borrowed money.",
+              "cosine_similarity": 0.7747909865629663,
+              "relevant": true
+            },
+            {
+              "id": "example_13",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "She earns interest on her savings account.",
+              "cosine_similarity": 0.7733363876301285,
+              "relevant": true
+            },
+            {
+              "id": "example_12",
+              "word": "interest",
+              "sense": "interest:finance",
+              "sentence": "The loan has a high rate of interest.",
+              "cosine_similarity": 0.6872813898553838,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "interest",
+          "sense": "interest:curiosity",
+          "sentence": "My interest in science makes me want to learn more.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_15",
+              "word": "interest",
+              "sense": "interest:curiosity",
+              "sentence": "The child showed interest in learning astronomy.",
+              "cosine_similarity": 0.7619514009014932,
+              "relevant": true
+            },
+            {
+              "id": "example_16",
+              "word": "interest",
+              "sense": "interest:curiosity",
+              "sentence": "His interest in painting began during school.",
+              "cosine_similarity": 0.7571417927919448,
+              "relevant": true
+            },
+            {
+              "id": "example_17",
+              "word": "interest",
+              "sense": "interest:curiosity",
+              "sentence": "The museum sparked her interest in ancient history.",
+              "cosine_similarity": 0.7556640838568122,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "light",
+          "sense": "light:illumination",
+          "sentence": "The candle gave off enough light to see in the dark.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_18",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "The lamp filled the room with light.",
+              "cosine_similarity": 0.8588564736947542,
+              "relevant": true
+            },
+            {
+              "id": "example_19",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "Sunlight sent a beam of light through the window.",
+              "cosine_similarity": 0.817658801627228,
+              "relevant": true
+            },
+            {
+              "id": "example_20",
+              "word": "light",
+              "sense": "light:illumination",
+              "sentence": "We could see a bright light in the dark hallway.",
+              "cosine_similarity": 0.7472115186149203,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "word": "light",
+          "sense": "light:weight",
+          "sentence": "The bag feels light because it weighs only a few ounces.",
+          "correct_at_3": 3,
+          "precision_at_3": 1.0,
+          "hits": [
+            {
+              "id": "example_23",
+              "word": "light",
+              "sense": "light:weight",
+              "sentence": "The package is surprisingly light for its size.",
+              "cosine_similarity": 0.7705167768170392,
+              "relevant": true
+            },
+            {
+              "id": "example_21",
+              "word": "light",
+              "sense": "light:weight",
+              "sentence": "The empty suitcase was light enough to carry easily.",
+              "cosine_similarity": 0.770501502484242,
+              "relevant": true
+            },
+            {
+              "id": "example_22",
+              "word": "light",
+              "sense": "light:weight",
+              "sentence": "This light jacket weighs very little.",
+              "cosine_similarity": 0.5761435054695369,
+              "relevant": true
+            }
+          ]
+        }
+      ],
+      "dimensions": 768,
+      "embedding_seconds": 0.10594587499508634,
+      "candidate_count": 24,
+      "query_count": 8
+    }
+  }
+}
